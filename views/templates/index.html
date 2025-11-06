@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+
+
+<div class="row">
+    <h2>¡Bienvenido!</h2>
+    <p >Revisa Los tickets que estan pendientes y aceptalos  </p>
+</div>
+</div>
+<Div class="container border">
+<div class="row">
+    <div class="col text-end d-flex justify-content-end align-items-center gap-2">
+          <input class="form-control w-auto" type="text" name="Filtro" id="idFiltro" placeholder="Buscar..." onkeyup="filtrarTabla()">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMunicipioModal">
+            ➕ Agregar Municipio
+        </button>
+    </div>
+</div>
+    <div class="card ">
+        <table class="table "  >
+            
+ <tr style="background: #022a44 !important;">
+        <th>Turno</th>
+        <th>Nombre </th>
+        <th>Fecha de Solicitud</th>
+        <th>Asignacion</th>
+        <th>Municipio</th>
+        <th>Asunto</th>
+        <th>Status</th>
+        <th><i class="fa-solid fa-gears"></i></th>
+
+    </tr>
+    {% for tk in Tikets %}
+    <tr class="table-active">
+        <td>{{ tk['idTruno'] }}</td>
+        <td>{{ tk['nombre'] }}</td>
+        <td>{{ tk['fechaSolicitud'] }}</td>
+        <td>{{ tk['NombreCompleto'] }}</td>
+        <td>{{ tk['NombreMunicipio'] }}</td>
+        <td>{{ tk['nombreTramite'] }}</td>
+        <td>{{ tk['StatusTurno'] }}</td>
+        <td><a href="{{ url_for('tasks.edittkAdmin', task_id=tk['idTruno']) }}" class="edit"><i class="fa-solid fa-pencil"></i></a> / <a href="{{ url_for('tasks.deleteTK', ID_TK=tk['idTruno']) }}" class="delete" onclick="return confirm('¿Seguro que deseas eliminar esta tarea?')"><i class="fa-solid fa-trash"></i></a></td>
+
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No hay Turnos registrados</td></tr>
+    {% endfor %}
+
+    </div>
+
+</Div>
+
+<div class="modal fade" id="addMunicipioModal" tabindex="-1" aria-labelledby="addMunicipioLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form method="post" action="{{ url_for('tasks.add_municipio') }}">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addMunicipioLabel">Agregar Municipio</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="municipioName" class="form-label">Nombre del Municipio</label>
+                <input type="text" class="form-control" id="municipioName" name="municipioName" required maxlength="150" placeholder="Escribe el nombre">
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-success">Guardar Municipio</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+<script>
+function filtrarTabla() {
+    const filter = document.getElementById('idFiltro').value.trim().toLowerCase();
+    const table = document.querySelector('table.table');
+    if (!table) return;
+    const rows = table.querySelectorAll('tr');
+
+    // Asumiendo que la primera fila es el header, empezamos en 1
+    for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    }
+}
+</script>
+
+    </div>
+
+{% endblock %}

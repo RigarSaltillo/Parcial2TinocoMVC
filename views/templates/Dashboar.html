@@ -1,0 +1,149 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <a href="{{ url_for('auth.login')}}" class="btn btn-primary mt-3">🔐 Iniciar Sesión</a>
+    </div>
+    <div class="col-md-6 text-end">
+      <a href="{{ url_for('tasks.index_Public') }}" class="btn btn-success mt-3">➕ Generar Nuevo Turno</a>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2>¡Bienvenido!</h2>
+  </div>
+
+ <div class="row ">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h3>Estados de Turnos</h3>
+        </div>
+        <div class="card-body">
+          <canvas id="estadosTurnosChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h3>Turnos Por municipio </h3>
+        </div>
+        <div class="card-body">
+          <canvas id="turnosMunicipioChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+                <h3>Total de Turnos</h3> <input type="text" name="" id="" value="{{ total_turnos }}" readonly class="form-control">
+        </div>  
+        <div class="card-body">
+          <canvas id="totalTurnosChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('estadosTurnosChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',  // Tipo dona, puedes cambiar a 'pie' o 'bar'
+        data: {
+            labels: {{ labels|tojson|safe }},
+            datasets: [{
+                data: {{ valores|tojson|safe }},
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.8)',  // Verde para Completado
+                    'rgba(255, 206, 86, 0.8)',   // Amarillo para Pendiente
+                    'rgba(255, 99, 132, 0.8)',   // Rojo para Cancelado
+                    'rgba(54, 162, 235, 0.8)'    // Azul para otros estados
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'Distribución de Estados de Turnos'
+                }
+            }
+        }
+    });
+
+    const ctx2 = document.getElementById('turnosMunicipioChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: {{ labels_mun|tojson|safe }},
+            datasets: [{
+                label: 'Turnos',
+                data: {{ valores_mun|tojson|safe }},
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } }
+            },
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Turnos por Municipio' }
+            }
+        }
+    });
+
+
+
+    const ctx3 = document.getElementById('totalTurnosChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: ['Total'],
+            datasets: [{
+                label: 'Total de Turnos',
+                data: [{{ total_turnos }}],
+                backgroundColor: 'rgba(40, 167, 69, 0.8)',
+                borderColor: 'rgba(40, 167, 69, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } }
+            },
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Total de Turnos' }
+            }
+        }
+    });
+
+
+
+
+
+});
+</script>
+
+
+
+
+
+</div>
+
+{% endblock %}

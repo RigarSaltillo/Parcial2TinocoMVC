@@ -1,0 +1,173 @@
+/* 🔹 Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    padding: 2rem;
+}
+
+h1, h2 {
+    color: #222;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 🔹 Flash messages */
+.flash {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.flash.success { background-color: #d4edda; color: #155724; }
+.flash.error   { background-color: #f8d7da; color: #721c24; }
+.flash.info    { background-color: #cce5ff; color: #004085; }
+
+/* 🔹 Tabla de tareas */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.task-table th, .task-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.task-table th {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+}
+
+.task-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.task-table tr:hover {
+    background-color: #e6f0ff;
+}
+
+/* 🔹 Emojis en estado */
+.task-table td:nth-child(3) {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* 🔹 Botones de acciones */
+.task-table td a {
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.task-table td a:hover {
+    color: #fff;
+}
+
+/* Editar: lápiz */
+.task-table td a.edit {
+    background-color: #ffc107;
+    color: #fff;
+}
+
+.task-table td a.edit:hover {
+    background-color: #e0a800;
+}
+
+/* Eliminar: basurero */
+.task-table td a.delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.task-table td a.delete:hover {
+    background-color: #c82333;
+}
+
+/* 🔹 Formulario */
+form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 500px;
+}
+
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+form button:hover {
+    background-color: #0056b3;
+}
+
+/* 🔹 Enlaces volver / agregar */
+a.add-task {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 15px;
+    background-color: #50c56c;
+    color: #fff;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+a.add-task:hover {
+    background-color: #218838;
+}
+
+/* 🔹 Responsivo */
+@media (max-width: 600px) {
+    .task-table th, .task-table td {
+        padding: 8px 10px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    a.add-task, form button {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2> Editar Datos registrado en el turno   -------  <input type="text" readonly="true" name="IdTruno" value="{{ TurnoAsignado.numTurno}}" style="border: 1px solid red;">   -----</h2 >
+    <style>
+        .error{
+            border: solid 1px red;
+            border-radius: 8px;         /* Redondea las esquinas */
+  box-shadow: 0 2px 5px rgba(239, 59, 43, 0.839); 
+        }
+    </style>
+<form method="post" id="FormularioNewTK">
+<div class="header">
+            <Div class="divHeader">
+            </Div>
+            <Div class="divHeader">
+              <h1>Tiket de Turno</h1>  
+            </Div>
+            <Div class="divHeader">
+            </Div>
+        </div>
+    <div class="container border p-4 mb-4 bg-light">
+        <h4>Datos del Turno </h4>
+        <div class="alert alert-warning">
+            <strong>⚠️ Aviso:</strong> Solo puedes editar los datos del usuario , el turno es unico y no se puede cambiar 
+            <br>
+            En caso de error favor de eliminar el turno y crear uno nuevo
+        </div>
+    </div>
+
+<div class="container border p-4 mb-4 bg-light">
+        <h4>Datos del Solicitante con el folio <input type="text" name="inptIDUser" value="{{ tk.id_Solicitante}}" readonly="tue" id="inptIDUser"> </h4>
+        
+        <div class="row">
+            <div>
+                <label for="inptCurp"> CURP: </label>
+            </div>
+            <div id="dvCurp">
+                <input type="text" id="inptCurp" name="inptCurp" value="{{ tk.curp }}" class="form-control">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label for="inptNombre" > Nombre: </label>
+            </div>
+            <div id="dvNombre">
+                <input type="text" id="inptNombre" name="inptNombre" value="{{tk.nombre}}" class="form-control">
+            </div>
+            <div>
+                <label for="inptPaterno"> Paterno: </label>
+            </div>
+            <div id="dvPaterno">
+                <input type="text" id="inptPaterno" name="inptPaterno" value="{{ tk.apPaterno }}" class="form-control">
+            </div>
+            <div>
+                <label for="inptMaterno" > Materno: </label>
+            </div>
+            <div id="dvMaterno">
+                <input type="text" id="inptMaterno" name="inptMaterno" value="{{ tk.apMaterno }}" class="form-control">
+            </div>
+        </div>
+         <div class="row mb-1">
+            <div>
+                <label for="inptTelefono"> Telefono: </label>
+            </div>
+            <div id="dvTelefono">
+                <input type="text" id="inptTelefono" name="inptTelefono" value="{{ tk.telefono }}" class="form-control">
+            </div>
+            <div>
+                <label for="inptCelular"> Celular: </label>
+            </div>
+            <div id="dvCelular">
+                <input type="text" id="inptCelular" name="inptCelular" value="{{ tk.Celular }}" class="form-control">
+            </div>
+            <div>
+                <label for="inptCorreo"> Correo: </label>
+            </div>
+            <div id="dvCorreo">
+                <input type="text" id="inptCorreo" name="inptCorreo" value="{{ tk.Correo }}" class="form-control">
+            </div>
+        </div>
+        <div class="row ">
+            <div class="col-md-4 col-sm-6 col-xs-12">
+                <label for="SelectNivel"> Nivel al que desea ingresar o que ya cursa el alumno?: </label>
+            </div>
+            <div id="dvSelectNivel" class="col-md-4 col-sm-6 col-xs-12">
+                <select id="selectNivel" name="selectNivel" class="form-select form-select-md mb-2 ">
+                    <option value="0">---- Selecione -----</option>
+                 {% for nivel in niveles%}
+                    <option value="{{ nivel.idNivel }}" {% if tk and tk.get('idNivel') == nivel.idNivel %}selected{% endif %}>
+                      {{ nivel.nombreNivel }}
+                    </option>
+                 {% endfor %}
+                    
+                </select>    
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6 col-xs-12">
+                <label for="SelectNivel">Municipio donde desea estudie el alumno?: </label>
+            </div>
+            <div id="dvSelectMunicipio" class="col-md-4 col-sm-6 col-xs-12">
+                <select id="selectMunicipio" name="selectMunicipio" class="form-select form-select-md mb-2 " >
+                        <option value="0">--- Seleccione ---</option>
+                    {% for mun in municipio %}
+                        <option value="{{ mun.idMunicipio }}" {% if tk and tk.get('idMunicipio') == mun.idMunicipio %}selected{% endif %}>
+                          {{ mun.NombreMunicipio }}
+                        </option>
+                    {% endfor %}
+                </select> 
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6 col-xs-12" >
+                <label for="SelectNivel"> Seleccione  el asunto que va a tratar: </label>
+            </div>
+            <div id="dvSelectAsunto" class="col-md-4 col-sm-6 col-xs-12 ">
+                <select id="selectAsunto" name="selectAsunto" class="form-select form-select-md mb-2">
+                 <option value="0">--- Seleccione ---</option>
+                 {% for tram in tramite %}
+        <option value="{{ tram.idTramite }}" {% if tk and tk.get('idTramite') == tram.idTramite %}selected{% endif %}>
+            {{ tram.nombreTramite }}
+        </option>
+    {% endfor %}
+
+                </select> 
+            </div>
+        </div>
+        <div class="row text-center ">
+            <div >
+            <button type="submit" class="btn btn-danger" >Liberar Solicitud</button>
+            </div>
+        </div>
+        <div class="">
+            
+            <div>
+
+            </div>
+        </div>
+    </div>
+<script src="/static/validacionNuevoTrunoPublic.js"></script>
+
+
+
+</form>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}">
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <p class="flash {{ category }}">{{ msg }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h2 class="text-center mb-4">🔐 Iniciar sesión</h2>
+    <form method="POST" >
+        <div class="mb-3">
+            <label for="inptUser" class="form-label">👤 Usuario</label>
+            <input type="text" name="inptusername" id="inptUser" class="form-control" placeholder="Ingresa tu usuario" required>
+        </div>
+        <div class="mb-3">
+            <label for="inptPasword" class="form-label">🔒 Contraseña</label>
+            <input type="password" name="inptpassword" id="inptPasword" class="form-control" placeholder="Ingresa tu contraseña" required>
+        </div>
+        <div class="row">
+
+<!-- Campo reCAPTCHA -->
+<div class="g-recaptcha mb-3" data-sitekey="6LcxUwEsAAAAAFiNOmtVtjv-ykTgw7fpf5dpJlu6"></div>
+
+<!-- Script de Google reCAPTCHA -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+        </div>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+        </div>
+    </form>
+</div>
+
+</div>
+</body>
+</html>
+
+
+
+
+
